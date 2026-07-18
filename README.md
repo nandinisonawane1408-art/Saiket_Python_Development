@@ -1,20 +1,13 @@
-# Guess the Number Game
+# Basic File Handling
 
 ## Description
-A Python game where the computer generates a random number between 1 and 100. The player has to guess the correct number with the help of hints.
+A Python application to write text into a file and read it back.
 
 ## Features
-- Random number generation
-- Higher/Lower hints
-- Attempt counter
-- Input validation
-- Play Again option
+- Write data to a text file
+- Read data from a text file
+- Menu-driven interface
 
 ## Technologies Used
 - Python
-- Random Module
-
-## How to Run
-1. Open the project in PyCharm.
-2. Run `main.py`.
-3. Enter your guesses and enjoy the game.
+- File Handling
