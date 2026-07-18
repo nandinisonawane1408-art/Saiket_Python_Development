@@ -1,89 +1,37 @@
-import os
+import random
 
-TASK_FILE = "tasks.txt"
+def play_game():
+    print("=" * 40)
+    print("🎯 Welcome to Guess the Number Game!")
+    print("Guess a number between 1 and 100")
+    print("=" * 40)
 
-# Load tasks from file
-def load_tasks():
-    tasks = []
-    if os.path.exists(TASK_FILE):
-        with open(TASK_FILE, "r") as file:
-            for line in file:
-                line = line.strip()
-                if line:
-                    status, description = line.split("|", 1)
-                    tasks.append({
-                        "description": description,
-                        "completed": status == "1"
-                    })
-    return tasks
+    secret_number = random.randint(1, 100)
+    attempts = 0
 
-# Save tasks to file
-def save_tasks(tasks):
-    with open(TASK_FILE, "w") as file:
-        for task in tasks:
-            status = "1" if task["completed"] else "0"
-            file.write(f"{status}|{task['description']}\n")
+    while True:
+        try:
+            guess = int(input("\nEnter your guess: "))
+            attempts += 1
 
-# Display tasks
-def view_tasks(tasks):
-    if not tasks:
-        print("\nNo tasks available.\n")
-        return
+            if guess < secret_number:
+                print("📉 Too Low! Try Again.")
 
-    print("\n===== YOUR TASKS =====")
-    for i, task in enumerate(tasks, start=1):
-        mark = "✓" if task["completed"] else "✗"
-        print(f"{i}. {task['description']} [{mark}]")
-    print()
+            elif guess > secret_number:
+                print("📈 Too High! Try Again.")
 
-tasks = load_tasks()
+            else:
+                print(f"\n🎉 Congratulations! You guessed the number in {attempts} attempts.")
+                break
+
+        except ValueError:
+            print("❌ Please enter a valid number.")
 
 while True:
+    play_game()
 
-    print("========== TO-DO LIST ==========")
-    print("1. Add Task")
-    print("2. View Tasks")
-    print("3. Mark Task Completed")
-    print("4. Delete Task")
-    print("5. Exit")
+    choice = input("\nDo you want to play again? (yes/no): ").lower()
 
-    choice = input("Enter your choice: ")
-
-    if choice == "1":
-        task = input("Enter task: ")
-        tasks.append({
-            "description": task,
-            "completed": False
-        })
-        save_tasks(tasks)
-        print("Task added successfully.\n")
-
-    elif choice == "2":
-        view_tasks(tasks)
-
-    elif choice == "3":
-        view_tasks(tasks)
-        try:
-            num = int(input("Task number: "))
-            tasks[num-1]["completed"] = True
-            save_tasks(tasks)
-            print("Task marked as completed.\n")
-        except:
-            print("Invalid task number.\n")
-
-    elif choice == "4":
-        view_tasks(tasks)
-        try:
-            num = int(input("Task number: "))
-            tasks.pop(num-1)
-            save_tasks(tasks)
-            print("Task deleted.\n")
-        except:
-            print("Invalid task number.\n")
-
-    elif choice == "5":
-        print("Thank you for using To-Do List!")
+    if choice != "yes":
+        print("\n👋 Thank you for playing!")
         break
-
-    else:
-        print("Invalid choice.\n")

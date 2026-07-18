@@ -1,26 +1,20 @@
-# To-Do List Application
+# Guess the Number Game
 
-## 📌 Description
-A simple command-line To-Do List Application built using Python. Users can add tasks, view tasks, mark tasks as completed, and delete tasks. The application stores tasks in a text file so they remain available even after restarting the program.
+## Description
+A Python game where the computer generates a random number between 1 and 100. The player has to guess the correct number with the help of hints.
 
-## 🚀 Features
-- Add new tasks
-- View all tasks
-- Mark tasks as completed
-- Delete tasks
-- Save tasks using a text file
+## Features
+- Random number generation
+- Higher/Lower hints
+- Attempt counter
+- Input validation
+- Play Again option
 
-## 🛠 Technologies Used
+## Technologies Used
 - Python
-- File Handling
-- Dictionaries
+- Random Module
 
-## ▶️ How to Run
+## How to Run
 1. Open the project in PyCharm.
 2. Run `main.py`.
-3. Follow the on-screen menu.
-
-## 📂 Files
-- main.py
-- tasks.txt
-- README.md
+3. Enter your guesses and enjoy the game.
