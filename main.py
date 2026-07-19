@@ -1,36 +1,23 @@
-FILE_NAME = "notes.txt"
+import requests
+from bs4 import BeautifulSoup
 
-while True:
-    print("\n===== FILE HANDLING MENU =====")
-    print("1. Write to File")
-    print("2. Read File")
-    print("3. Exit")
+url = "https://quotes.toscrape.com/"
 
-    choice = input("Enter your choice: ")
+try:
+    response = requests.get(url)
 
-    if choice == "1":
-        text = input("Enter text: ")
-        with open(FILE_NAME, "a") as file:
-            file.write(text + "\n")
-        print("✅ Data saved successfully.")
+    if response.status_code == 200:
+        soup = BeautifulSoup(response.text, "html.parser")
 
-    elif choice == "2":
-        try:
-            with open(FILE_NAME, "r") as file:
-                content = file.read()
+        quotes = soup.find_all("span", class_="text")
 
-            if content:
-                print("\n----- File Content -----")
-                print(content)
-            else:
-                print("File is empty.")
+        print("\n===== Quotes =====\n")
 
-        except FileNotFoundError:
-            print("File not found.")
-
-    elif choice == "3":
-        print("👋 Thank you!")
-        break
+        for i, quote in enumerate(quotes, start=1):
+            print(f"{i}. {quote.text}")
 
     else:
-        print("❌ Invalid choice.")
+        print("Failed to retrieve webpage.")
+
+except Exception as e:
+    print("Error:", e)

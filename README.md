@@ -1,13 +1,22 @@
-# Basic File Handling
+# Basic Web Scraper
 
 ## Description
-A Python application to write text into a file and read it back.
+This project extracts quotes from a website using Python.
 
 ## Features
-- Write data to a text file
-- Read data from a text file
-- Menu-driven interface
+- Fetches webpage data
+- Parses HTML content
+- Displays quotes
 
 ## Technologies Used
 - Python
-- File Handling
+- Requests
+- BeautifulSoup
+
+## Installation
+
+pip install requests beautifulsoup4
+
+## Run
+
+python main.py
