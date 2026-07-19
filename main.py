@@ -1,23 +1,19 @@
-import requests
-from bs4 import BeautifulSoup
+exchange_rates = {
+    "USD": 86.0,
+    "EUR": 99.0,
+    "GBP": 114.0
+}
 
-url = "https://quotes.toscrape.com/"
+print("===== Currency Converter =====")
+print("Available Currencies: USD, EUR, GBP")
 
-try:
-    response = requests.get(url)
+currency = input("Enter currency: ").upper()
 
-    if response.status_code == 200:
-        soup = BeautifulSoup(response.text, "html.parser")
+if currency in exchange_rates:
+    amount = float(input("Enter amount: "))
+    converted = amount * exchange_rates[currency]
 
-        quotes = soup.find_all("span", class_="text")
+    print(f"\n{amount} {currency} = ₹{converted:.2f}")
 
-        print("\n===== Quotes =====\n")
-
-        for i, quote in enumerate(quotes, start=1):
-            print(f"{i}. {quote.text}")
-
-    else:
-        print("Failed to retrieve webpage.")
-
-except Exception as e:
-    print("Error:", e)
+else:
+    print("Invalid Currency")

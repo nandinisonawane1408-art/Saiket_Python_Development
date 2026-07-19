@@ -1,22 +1,13 @@
-# Basic Web Scraper
+# Currency Converter
 
 ## Description
-This project extracts quotes from a website using Python.
+A simple Python program that converts USD, EUR, and GBP into Indian Rupees using predefined exchange rates.
 
 ## Features
-- Fetches webpage data
-- Parses HTML content
-- Displays quotes
+- Convert USD to INR
+- Convert EUR to INR
+- Convert GBP to INR
+- User-friendly interface
 
 ## Technologies Used
 - Python
-- Requests
-- BeautifulSoup
-
-## Installation
-
-pip install requests beautifulsoup4
-
-## Run
-
-python main.py
