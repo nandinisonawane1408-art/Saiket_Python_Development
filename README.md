@@ -1,13 +1,13 @@
-# Currency Converter
+# Word Count Tool
 
 ## Description
-A simple Python program that converts USD, EUR, and GBP into Indian Rupees using predefined exchange rates.
+A Python program that counts the number of words, characters, and the frequency of each word in a sentence.
 
 ## Features
-- Convert USD to INR
-- Convert EUR to INR
-- Convert GBP to INR
-- User-friendly interface
+- Count total words
+- Count total characters
+- Display frequency of each word
+- Case-insensitive counting
 
 ## Technologies Used
 - Python

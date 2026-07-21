@@ -1,19 +1,19 @@
-exchange_rates = {
-    "USD": 86.0,
-    "EUR": 99.0,
-    "GBP": 114.0
-}
+print("===== Word Count Tool =====")
 
-print("===== Currency Converter =====")
-print("Available Currencies: USD, EUR, GBP")
+text = input("Enter a sentence:\n")
 
-currency = input("Enter currency: ").upper()
+words = text.split()
 
-if currency in exchange_rates:
-    amount = float(input("Enter amount: "))
-    converted = amount * exchange_rates[currency]
+print("\n===== Result =====")
+print(f"Total Words      : {len(words)}")
+print(f"Total Characters : {len(text)}")
 
-    print(f"\n{amount} {currency} = ₹{converted:.2f}")
+frequency = {}
 
-else:
-    print("Invalid Currency")
+for word in words:
+    word = word.lower()
+    frequency[word] = frequency.get(word, 0) + 1
+
+print("\nWord Frequency:")
+for word, count in frequency.items():
+    print(f"{word} : {count}")
